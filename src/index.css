@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@source "../src";
+
+@theme {
+  --color-dark-900: #0b0e14;
+  --color-dark-800: #1e2227;
+  --color-slate-900: #0f172a;
+  --color-zinc-950: #09090b;
+}
+
+:root {
+  --background: #0b0e14;
+  --foreground: #f8fafc;
+  --accent: #38bdf8;
+  --panel-bg: rgba(30, 41, 59, 0.7);
+  --border-color: #1e2227;
+  --glass-bg: rgba(11, 14, 20, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+[data-separator] {
+  width: 4px;
+  background: transparent;
+  transition: background 0.2s;
+  cursor: col-resize;
+  position: relative;
+  z-index: 10;
+}
+
+[data-separator]:hover, [data-separator]:active {
+  background: var(--accent);
+}
+
+
+.panel-header {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: #94a3b8;
+  user-select: none;
+}
